@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DataGuard | CSV Analysis</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">D</div>
+    <div>
+      <h1>DataGuard</h1>
+      <p>CSV data quality & anomaly analysis</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">DATA ANALYSIS WORKSPACE</p>
+        <h2>Understand your data.<br /><span>Find records worth reviewing.</span></h2>
+        <p class="intro-copy">Upload a CSV to check missing values, duplicate rows and unusual numeric records.</p>
+      </div>
+    </section>
+
+    <section class="upload-card card">
+      <form id="upload-form" method="post" action="/api/analyze" enctype="multipart/form-data">
+        <label for="csv-file">Choose a CSV file</label>
+        <div class="upload-row">
+          <input id="csv-file" name="file" type="file" accept=".csv,text/csv" required />
+          <button id="analyze-button" type="submit">Analyze dataset</button>
+        </div>
+        <p class="hint">Maximum file size: 5 MB. Use non-sensitive sample data.</p>
+      </form>
+      <div id="message" class="message" role="status"></div>
+    </section>
+
+    <section id="results" class="hidden">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ANALYSIS REPORT</p>
+          <h2 id="report-title">Dataset overview</h2>
+          <p id="report-subtitle" class="muted"></p>
+        </div>
+        <button id="download-button" class="button-secondary" type="button">Download flagged rows</button>
+      </div>
+
+      <div class="metrics-grid">
+        <article class="metric card"><p>Total records</p><strong id="metric-rows">0</strong></article>
+        <article class="metric card"><p>Columns</p><strong id="metric-columns">0</strong></article>
+        <article class="metric card"><p>Missing cells</p><strong id="metric-missing">0</strong></article>
+        <article class="metric card"><p>Duplicate rows</p><strong id="metric-duplicates">0</strong></article>
+        <article class="metric card"><p>Potential anomalies</p><strong id="metric-anomalies">0</strong></article>
+      </div>
+
+      <div class="content-grid">
+        <article class="card panel">
+          <h3>Findings overview</h3>
+          <p class="muted">Number of findings from each check. A row can have more than one finding.</p>
+          <div id="findings-chart" class="bar-chart"></div>
+        </article>
+        <article class="card panel">
+          <h3>Missing values by column</h3>
+          <div id="missing-table-wrap"></div>
+        </article>
+      </div>
+
+      <article class="card panel flagged-panel">
+        <div class="panel-heading">
+          <div>
+            <h3>Records to review</h3>
+            <p class="muted">Rows flagged by the checks. CSV row numbers include the header row.</p>
+          </div>
+          <span id="flagged-count" class="count-pill">0 records</span>
+        </div>
+        <div id="anomaly-note" class="note hidden"></div>
+        <div id="flagged-table-wrap" class="table-wrap"></div>
+        <p id="truncated-note" class="hint hidden">Only the first 500 flagged rows are shown in the browser.</p>
+      </article>
+    </section>
+
+    <section class="card panel history-panel">
+      <div class="panel-heading">
+        <div>
+          <h3>Recent analyses</h3>
+          <p class="muted">The latest scans saved in PostgreSQL on this machine.</p>
+        </div>
+        <button id="refresh-history" class="text-button" type="button">Refresh</button>
+      </div>
+      <div id="history-list" class="history-list"><p class="muted">No analyses saved yet.</p></div>
+    </section>
+
+    <footer>
+      DataGuard is a learning/demo project. An anomaly is unusual, not proof of fraud or an error.
+    </footer>
+  </main>
+  <script src="/static/app.js?v=20261208-2"></script>
+</body>
+</html>
